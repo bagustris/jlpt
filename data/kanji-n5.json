@@ -465,7 +465,7 @@
    },
    {
     "word": "二",
-    "reading": "ふう",
+    "reading": "ふ",
     "accent": "1",
     "meaning": "two"
    },
@@ -504,7 +504,7 @@
   "compounds": [
    {
     "word": "五",
-    "reading": "い",
+    "reading": "いつ",
     "accent": "1",
     "meaning": "five"
    },
@@ -1035,7 +1035,7 @@
    },
    {
     "word": "円",
-    "reading": "まる",
+    "reading": "えん",
     "accent": "0",
     "meaning": "Yen, money, circle"
    },
@@ -1100,7 +1100,7 @@
    },
    {
     "word": "外出",
-    "reading": "そとで",
+    "reading": "がいしゅつ",
     "accent": "0",
     "meaning": "outing, trip, going out"
    },
@@ -1401,7 +1401,7 @@
    },
    {
     "word": "午",
-    "reading": "ひる",
+    "reading": "うま",
     "accent": "2",
     "meaning": "noon, midday, daytime, lunch"
    }
@@ -1703,7 +1703,7 @@
    },
    {
     "word": "右側",
-    "reading": "うそく",
+    "reading": "みぎがわ",
     "accent": "0",
     "meaning": "right side, right hand"
    }
@@ -1810,7 +1810,7 @@
    },
    {
     "word": "四方",
-    "reading": "よも",
+    "reading": "しほう",
     "accent": "1",
     "meaning": "every direction"
    }
@@ -1892,7 +1892,7 @@
    },
    {
     "word": "土圭",
-    "reading": "ときはかり",
+    "reading": "とけい",
     "accent": "0",
     "meaning": "watch, clock, timepiece"
    },
@@ -2219,7 +2219,7 @@
    },
    {
     "word": "羽子",
-    "reading": "はね",
+    "reading": "はご",
     "accent": "2",
     "meaning": "feather, plume, wing, blade (fan, propeller, etc.)"
    },
@@ -2268,7 +2268,7 @@
    },
    {
     "word": "化学",
-    "reading": "ばけがく",
+    "reading": "かがく",
     "accent": "2",
     "meaning": "chemistry, chemical (company)"
    },
@@ -2495,7 +2495,7 @@
    },
    {
     "word": "山脈",
-    "reading": "やまなみ",
+    "reading": "さんみゃく",
     "accent": "0",
     "meaning": "mountain range"
    }
@@ -2620,7 +2620,7 @@
    },
    {
     "word": "去年",
-    "reading": "こぞ",
+    "reading": "きょねん",
     "accent": "1",
     "meaning": "last year"
    },
@@ -3360,7 +3360,7 @@
    },
    {
     "word": "祖母",
-    "reading": "うば",
+    "reading": "そぼ",
     "accent": "1",
     "meaning": "grandmother"
    },
@@ -3404,7 +3404,7 @@
    },
    {
     "word": "毎朝",
-    "reading": "まいちょう",
+    "reading": "まいあさ",
     "accent": "0",
     "meaning": "every morning"
    },
@@ -3611,7 +3611,7 @@
    },
    {
     "word": "祖父",
-    "reading": "そぶ",
+    "reading": "そふ",
     "accent": "1",
     "meaning": "grandfather, old man"
    },
@@ -4425,7 +4425,7 @@
   "compounds": [
    {
     "word": "遺言",
-    "reading": "いげん",
+    "reading": "ゆいごん",
     "accent": "0",
     "meaning": "will, testament, last request"
    },
@@ -4894,7 +4894,7 @@
    },
    {
     "word": "金",
-    "reading": "くがね",
+    "reading": "こがね",
     "accent": "0",
     "meaning": "gold"
    },
@@ -4912,7 +4912,7 @@
    },
    {
     "word": "金庫",
-    "reading": "かねぐら",
+    "reading": "きんこ",
     "accent": "0",
     "meaning": "safe, vault, treasury, provider of funds"
    }

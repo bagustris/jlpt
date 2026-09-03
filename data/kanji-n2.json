@@ -18,8 +18,8 @@
   "compounds": [
    {
     "word": "右腕",
-    "reading": "うわん",
-    "accent": "1",
+    "reading": "みぎうで",
+    "accent": "0",
     "meaning": "right arm"
    },
    {
@@ -1470,7 +1470,7 @@
    },
    {
     "word": "両岸",
-    "reading": "りょうぎし",
+    "reading": "りょうがん",
     "accent": "0",
     "meaning": "both banks (of a river)"
    }
@@ -2431,8 +2431,8 @@
    },
    {
     "word": "陽炎",
-    "reading": "ようえん",
-    "accent": "0",
+    "reading": "かげろう",
+    "accent": "2,0",
     "meaning": "heat haze, shimmer of hot air"
    },
    {
@@ -3621,8 +3621,8 @@
    },
    {
     "word": "外面",
-    "reading": "そとづら",
-    "accent": "0",
+    "reading": "がいめん",
+    "accent": "0,3",
     "meaning": "exterior, surface, outward appearance"
    }
   ]
@@ -3664,8 +3664,8 @@
    },
    {
     "word": "木綿",
-    "reading": "きわた",
-    "accent": "1",
+    "reading": "もめん",
+    "accent": "0",
     "meaning": "cotton"
    },
    {
@@ -4217,8 +4217,8 @@
    },
    {
     "word": "月末",
-    "reading": "つきずえ",
-    "accent": "0,3",
+    "reading": "げつまつ",
+    "accent": "0",
     "meaning": "end of the month"
    },
    {
@@ -4486,7 +4486,7 @@
    },
    {
     "word": "鉄棒",
-    "reading": "かなぼう",
+    "reading": "てつぼう",
     "accent": "0",
     "meaning": "iron rod, crowbar, horizontal bar (gymnastics)"
    },
@@ -5620,8 +5620,8 @@
    },
    {
     "word": "海辺",
-    "reading": "かいへん",
-    "accent": "0",
+    "reading": "うみべ",
+    "accent": "0,3",
     "meaning": "beach, seashore"
    },
    {
@@ -5792,8 +5792,8 @@
   "compounds": [
    {
     "word": "外壁",
-    "reading": "そとかべ",
-    "accent": "2,0",
+    "reading": "がいへき",
+    "accent": "0",
     "meaning": "outer wall"
    },
    {
@@ -11276,8 +11276,8 @@
   "compounds": [
    {
     "word": "何等",
-    "reading": "なにら",
-    "accent": "1",
+    "reading": "なんら",
+    "accent": "1,0",
     "meaning": "whatever, what, what sort of, any kind of, nothing whatever (with neg. verb)"
    },
    {
@@ -12730,8 +12730,8 @@
    },
    {
     "word": "心底",
-    "reading": "しんてい",
-    "accent": "0,1",
+    "reading": "しんそこ",
+    "accent": "1,0",
     "meaning": "one's innermost depths, completely (from the bottom of one's heart)"
    },
    {
@@ -12791,7 +12791,7 @@
    },
    {
     "word": "一定",
-    "reading": "いちじょう",
+    "reading": "いってい",
     "accent": "0",
     "meaning": "fixed, settled, constant, definite, uniform, regularized, regularised, defined, standardized, standardised, certain, prescribed"
    },
@@ -15023,7 +15023,7 @@
    },
    {
     "word": "一対一",
-    "reading": "いったいいち",
+    "reading": "いちたいいち",
     "accent": "3,2",
     "meaning": "one-to-one"
    },
@@ -20622,8 +20622,8 @@
    },
    {
     "word": "女将",
-    "reading": "じょしょう",
-    "accent": "0",
+    "reading": "おかみ",
+    "accent": "2",
     "meaning": "mistress, landlady, hostess, proprietress"
    },
    {
@@ -21019,7 +21019,7 @@
    },
    {
     "word": "緒戦",
-    "reading": "ちょせん",
+    "reading": "しょせん",
     "accent": "0",
     "meaning": "beginning of hostilities, beginning of competition"
    },
@@ -22034,8 +22034,8 @@
    },
    {
     "word": "一種",
-    "reading": "ひとくさ",
-    "accent": "2",
+    "reading": "いっしゅ",
+    "accent": "1",
     "meaning": "species, kind, variety"
    },
    {
@@ -23085,8 +23085,8 @@
    },
    {
     "word": "祝詞",
-    "reading": "のと",
-    "accent": "0,2",
+    "reading": "のりと",
+    "accent": "0",
     "meaning": "Shinto ritual prayer, congratulatory address"
    }
   ]
@@ -24851,8 +24851,8 @@
   "compounds": [
    {
     "word": "歳月",
-    "reading": "としつき",
-    "accent": "2",
+    "reading": "さいげつ",
+    "accent": "1",
     "meaning": "time, years"
    },
    {
@@ -27363,8 +27363,8 @@
    },
    {
     "word": "金庫",
-    "reading": "かねぐら",
-    "accent": "0",
+    "reading": "きんこ",
+    "accent": "1",
     "meaning": "safe, vault, treasury, provider of funds"
    },
    {
@@ -31240,7 +31240,7 @@
    },
    {
     "word": "客員",
-    "reading": "かくいん",
+    "reading": "きゃくいん",
     "accent": "0",
     "meaning": "guest (associate) member"
    },
@@ -32761,8 +32761,8 @@
    },
    {
     "word": "冷汗",
-    "reading": "れいかん",
-    "accent": "0",
+    "reading": "ひやあせ",
+    "accent": "3",
     "meaning": "cold sweat"
    },
    {
@@ -34206,8 +34206,8 @@
    },
    {
     "word": "快楽",
-    "reading": "けらく",
-    "accent": "0,1",
+    "reading": "かいらく",
+    "accent": "1,0",
     "meaning": "pleasure"
    },
    {
@@ -34423,7 +34423,7 @@
    },
    {
     "word": "貨物",
-    "reading": "かぶつ",
+    "reading": "かもつ",
     "accent": "1",
     "meaning": "cargo, freight, money or assets"
    },
@@ -35621,7 +35621,7 @@
    },
    {
     "word": "煙火",
-    "reading": "はなび",
+    "reading": "えんか",
     "accent": "1",
     "meaning": "fireworks"
    }

@@ -7472,7 +7472,7 @@
    },
    {
     "word": "嚇す",
-    "reading": "かくす",
+    "reading": "おどす",
     "accent": "2",
     "meaning": "to threaten"
    }
@@ -10174,7 +10174,7 @@
    },
    {
     "word": "嫡出",
-    "reading": "てきしゅつ",
+    "reading": "ちゃくしゅつ",
     "accent": "0",
     "meaning": "legitimate birth"
    }
@@ -10250,8 +10250,8 @@
   "compounds": [
    {
     "word": "嬢さん",
-    "reading": "とうさん",
-    "accent": "1",
+    "reading": "じょうさん",
+    "accent": "0",
     "meaning": "daughter (of a good family)"
    },
    {
@@ -10307,7 +10307,7 @@
    },
    {
     "word": "孔子",
-    "reading": "くじ",
+    "reading": "こうし",
     "accent": "0",
     "meaning": "Confucius"
    },
@@ -10704,8 +10704,8 @@
    },
    {
     "word": "宮寺",
-    "reading": "ぐうじ",
-    "accent": "1",
+    "reading": "みやでら",
+    "accent": "0",
     "meaning": "Buddhist temple within a Shinto shrine"
    },
    {
@@ -13993,7 +13993,7 @@
    },
    {
     "word": "弓弦",
-    "reading": "ゆづら",
+    "reading": "ゆづる",
     "accent": "1,0",
     "meaning": "bowstring"
    },
@@ -17718,7 +17718,7 @@
    },
    {
     "word": "尺拍子",
-    "reading": "さくほうし",
+    "reading": "しゃくびょうし",
     "accent": "3",
     "meaning": "clapper (two long pieces of wood that are clapped together"
    },
@@ -19186,7 +19186,7 @@
    },
    {
     "word": "摂政",
-    "reading": "せっせい",
+    "reading": "せっしょう",
     "accent": "1,0",
     "meaning": "advisor (to the Ryukyuan King)"
    },
@@ -25906,7 +25906,7 @@
    },
    {
     "word": "洲",
-    "reading": "ひし",
+    "reading": "す",
     "accent": "1",
     "meaning": "mid-ocean sandbank"
    },
@@ -26250,7 +26250,7 @@
    },
    {
     "word": "お浸し",
-    "reading": "おしたし",
+    "reading": "おひたし",
     "accent": "3",
     "meaning": "boiled greens in bonito-flavoured soy sauce (vegetable side dish)"
    },
@@ -27772,7 +27772,7 @@
   "compounds": [
    {
     "word": "澪標",
-    "reading": "みおじるし",
+    "reading": "みおつくし",
     "accent": "0,4,3",
     "meaning": "marks in a water channel"
    }
@@ -27826,7 +27826,7 @@
   "compounds": [
    {
     "word": "濁酒",
-    "reading": "じょくしゅ",
+    "reading": "だくしゅ",
     "accent": "0,1",
     "meaning": "doburoku (unrefined sake)"
    },
@@ -34111,7 +34111,7 @@
    },
    {
     "word": "粘土",
-    "reading": "ねばつち",
+    "reading": "ねんど",
     "accent": "0",
     "meaning": "clay"
    }
@@ -37357,7 +37357,7 @@
   "compounds": [
    {
     "word": "卵胞",
-    "reading": "らんほう",
+    "reading": "らんぽう",
     "accent": "0",
     "meaning": "(ovarian) follicle"
    }
@@ -47194,8 +47194,8 @@
    },
    {
     "word": "錘",
-    "reading": "つみ",
-    "accent": "2",
+    "reading": "つむ",
+    "accent": "1",
     "meaning": "spindle"
    },
    {
@@ -50918,7 +50918,7 @@
   "compounds": [
    {
     "word": "斑鳩",
-    "reading": "いかるが",
+    "reading": "いかる",
     "accent": "0",
     "meaning": "Japanese grosbeak (Eophona personata)"
    },
