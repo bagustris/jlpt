@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'jlpt-quiz-v10';
+const CACHE_VERSION = 'jlpt-quiz-v11';
 
 const CORE_ASSETS = [
   '.',

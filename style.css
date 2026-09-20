@@ -32,6 +32,9 @@ html, body {
   color: var(--fg);
   font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
   min-height: 100%;
+  /* Suppress Android Chrome's pull-to-refresh: a downward swipe at scroll
+     position 0 would otherwise reload the page mid-session. */
+  overscroll-behavior-y: contain;
 }
 
 .app-header {
@@ -96,15 +99,23 @@ html, body {
   inset: 0;
   background: rgba(0, 0, 0, 0.4);
   display: flex;
-  align-items: center;
   justify-content: center;
   padding: 1rem;
   z-index: 100;
+  /* The overlay is its own scroller so a swipe over a panel taller than the
+     viewport scrolls the dialog instead of chaining to the document (which
+     triggered pull-to-refresh). */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .settings-overlay.hidden { display: none; }
 
 .settings-panel {
+  /* Auto margins centre the panel when it fits and let it scroll normally
+     when it doesn't; flex `align-items: center` clips its top off screen. */
+  margin: auto;
   width: 100%;
   max-width: 360px;
   background: var(--card-bg);
