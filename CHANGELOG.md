@@ -11,6 +11,12 @@ source of truth for the app version.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-14
+
+### Fixed
+- Updating this app no longer deletes the offline caches of other apps on the same
+  site; only this app's old caches are removed.
+
 ## [1.2.0] - 2026-08-26
 
 ### Changed
