@@ -32,8 +32,12 @@ Every JS file is a plain `<script>` tag in `index.html`, loaded in
 dependency order, sharing the global scope. When adding a module: add its
 `<script src="...">` before `js/app.js` in `index.html`, and add its path
 to `CORE_ASSETS` in `sw.js` (an explicit precache list, not a glob — a
-forgotten entry 404s silently for offline/installed users). Bump
-`CACHE_VERSION` in `sw.js` when changing any cached file.
+forgotten entry 404s silently for offline/installed users). Don't
+bump `CACHE_VERSION` by hand: on every push/merge to `main`,
+`.github/workflows/deploy-pages.yml` runs `scripts/bump-version.py`, which
+stamps `YYYY-MM-DD.N` (`.1` = first release that day) into `CHANGELOG.md`,
+`sw.js` and `index.html`, commits it, and deploys. Note your change under
+`## [Unreleased]` in `CHANGELOG.md`.
 
 ### Layers
 
@@ -54,7 +58,7 @@ sw.js                    Service worker; CORE_ASSETS must mirror index.html's sc
 Storage keys were deliberately renamed from kanji-drill's
 (`kanji-drill-progress`/`kanji-drill-settings` → `jlpt-quiz-progress`/
 `jlpt-quiz-settings`) and the service worker cache name changed
-(`jlpt-quiz-vN`) — this app can be deployed under the same origin as
+(`jlpt-quiz-vYYYY-MM-DD.N`) — this app can be deployed under the same origin as
 kanji-drill/kotoba (e.g. GitHub Pages user site with per-repo paths), and
 localStorage/Cache Storage are per-*origin*, not per-path. **Never reuse a
 storage key or cache name from a sibling app.**

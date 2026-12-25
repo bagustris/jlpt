@@ -2,12 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Starting after 1.2.2, this project uses [Calendar Versioning](https://calver.org/)
+(`YYYY-MM-DD.N`: the release date plus a counter, `.1` for the first release
+that day, `.2` for the next, ...) instead of semantic versioning. Versions
+are stamped automatically on every push or PR merge to `main` (see
+`scripts/bump-version.py`); describe your change under `## [Unreleased]`.
 
 The version shown in the app's Settings → About panel is read from the latest
 entry below (see `loadAppVersion()` in `js/app.js`), so this file is the single
 source of truth for the app version.
+
+## [Unreleased]
+
+### Added
+- **Check for updates** button in Settings, below Install: re-checks for a new
+  release, installs it and reloads, instead of waiting for the next visit.
+- Release versions are now `YYYY-MM-DD.N` and are stamped automatically on
+  push/merge to `main` (CHANGELOG, service-worker cache version, About panel).
+
+### Fixed
+- Installing an update now bypasses the browser's HTTP cache, so a new release
+  can no longer pick up stale copies of its own files.
 
 ## [1.2.2] - 2026-12-25
 
