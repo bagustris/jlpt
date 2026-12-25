@@ -9,7 +9,7 @@ The version shown in the app's Settings → About panel is read from the latest
 entry below (see `loadAppVersion()` in `js/app.js`), so this file is the single
 source of truth for the app version.
 
-## [1.2.1] - 2026-09-20
+## [1.2.2] - 2026-12-25
 
 ### Fixed
 - Settings dialog: scrolling it on a phone no longer reloads the page. The
@@ -21,6 +21,12 @@ source of truth for the app version.
   also centred with `margin: auto` rather than flex `align-items: center`,
   so its top is reachable when it is taller than the viewport instead of
   being clipped off screen.
+
+## [1.2.1] - 2026-12-14
+
+### Fixed
+- Updating this app no longer deletes the offline caches of other apps on the same
+  site; only this app's old caches are removed.
 
 ## [1.2.0] - 2026-08-26
 
