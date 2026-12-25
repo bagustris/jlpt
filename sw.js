@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'jlpt-quiz-v12';
+const CACHE_VERSION = 'jlpt-quiz-v2026-12-25.1';
 // Every app on this origin shares CacheStorage: only ever delete our own caches.
 const CACHE_PREFIX = 'jlpt-quiz-';
 
