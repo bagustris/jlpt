@@ -13,6 +13,25 @@ The version shown in the app's Settings → About panel is read from the latest
 entry below (see `loadAppVersion()` in `js/app.js`), so this file is the single
 source of truth for the app version.
 
+## [Unreleased]
+
+### Fixed
+- A question no longer offers another correct reading of the same kanji as a
+  wrong option (e.g. 休 with both やす.む and やす.まる).
+- The N4 word count is 667, not 668.
+- Readings that differ only in where the okurigana starts (い.う / いう) count as
+  the same answer, so neither is offered as a wrong option for the other.
+- Reverse mode no longer offers a kanji with the same reading and the same
+  meaning as the answer (柳 / 楊 やなぎ "willow").
+- The progress bar of a level counts different questions, not repeated answers to
+  the same ones.
+- A word listed with two readings (後 あと / うしろ) is no longer asked twice with
+  the same reading in one round.
+- Holding down or quickly pressing keys no longer skips the result of an answer.
+- Auto-advance no longer stops when the speech engine never reports that it is done.
+- Turning "Show meaning" off during a reverse question keeps the meaning, which is
+  part of the question.
+
 ## [2026-12-25.1]
 
 ### Added

@@ -277,6 +277,68 @@ test('DistractorGenerator.generate: with no question.id, never touches ProgressM
   assert.doesNotThrow(() => DistractorGenerator.generate(question, itemList));
 });
 
+test('DistractorGenerator.generate: other valid readings of the target are never offered', () => {
+  ProgressManager.resetAll();
+  const itemList = [
+    { kanji: '休', readings: ['やす.む', 'やす.まる'], meaning: 'rest' },
+    { kanji: '安', readings: ['やす.まる', 'やす.い'], meaning: 'cheap; rest' },
+    { kanji: '山', readings: ['やま'], meaning: 'mountain' },
+    { kanji: '川', readings: ['かわ'], meaning: 'river' },
+  ];
+  const distractors = DistractorGenerator.generate({ text: '休', reading: 'やす.む', meaning: 'rest' }, itemList);
+  assert.deepEqual([...distractors].sort(), ['かわ', 'やす.い', 'やま'].sort());
+});
+
+test('DistractorGenerator.generate: holds for every N5 kanji in the shipped data', () => {
+  ProgressManager.resetAll();
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../../data/kanji-n5.json'), 'utf8'));
+  data.forEach((entry) => entry.readings.forEach((reading) => {
+    const options = DistractorGenerator.generate({ text: entry.kanji, reading, meaning: entry.meaning, frequency: entry.freq }, data);
+    assert.equal(options.length, 3);
+    const plain = (r) => r.replace(/\./g, '');
+    const valid = entry.readings.map(plain);
+    assert.deepEqual([...options].filter((option) => valid.includes(plain(option))), [], entry.kanji);
+    assert.equal(new Set([...options].map(plain)).size, 3, entry.kanji);
+  }));
+});
+
+test('DistractorGenerator.generate: readings that differ only in the okurigana dot count as the same', () => {
+  ProgressManager.resetAll();
+  const itemList = [
+    { kanji: '言', readings: ['い.う'], meaning: 'say' },
+    { kanji: '友', readings: ['いう'], meaning: 'friend' },
+    { kanji: '取', readings: ['と.り'], meaning: 'take' },
+    { kanji: '鳥', readings: ['とり'], meaning: 'bird' },
+    { kanji: '山', readings: ['やま'], meaning: 'mountain' },
+    { kanji: '川', readings: ['かわ'], meaning: 'river' },
+  ];
+  const distractors = [...DistractorGenerator.generate({ text: '言', reading: 'い.う', meaning: 'say' }, itemList)];
+  assert.deepEqual(distractors.map((r) => r.replace(/\./g, '')).sort(), ['かわ', 'とり', 'やま'].sort());
+});
+
+test('DistractorGenerator.generateKanji: a kanji with the same reading and meaning is not a wrong option', () => {
+  ProgressManager.resetAll();
+  const itemList = [
+    { kanji: '柳', readings: ['りゅう', 'やなぎ'], meaning: 'willow' },
+    { kanji: '楊', readings: ['よう', 'やなぎ'], meaning: 'willow' },
+    { kanji: '竜', readings: ['りゅう'], meaning: 'dragon' },
+    { kanji: '山', readings: ['やま'], meaning: 'mountain' },
+    { kanji: '川', readings: ['かわ'], meaning: 'river' },
+  ];
+  const ask = (reading) => [...DistractorGenerator.generateKanji({ text: '柳', reading, meaning: 'willow' }, itemList)];
+  assert.ok(!ask('やなぎ').includes('楊'));
+  assert.ok(ask('りゅう').includes('楊'), 'still offered when the reading tells them apart');
+});
+
+test('ProgressManager.getGradeProgressPercent: counts distinct questions, not repeats', () => {
+  ProgressManager.resetAll();
+  ProgressManager.setTotalQuestions('kanji', 5, 4);
+  for (let i = 0; i < 10; i++) ProgressManager.recordAnswer('kanji', 5, '一', true, 'いち', 900);
+  ProgressManager.recordAnswer('reverse', 5, '二', true, '二', 900);
+  assert.equal(ProgressManager.getGradeProgressPercent('kanji', 5), 25);
+  assert.equal(ProgressManager.getGradeStatus('kanji', 5), 'familiar');
+});
+
 test('DistractorStrategy.isValid: rejects objects without a score function', () => {
   assert.equal(DistractorStrategy.isValid(null), false);
   assert.equal(DistractorStrategy.isValid({}), false);
