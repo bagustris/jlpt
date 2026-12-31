@@ -9,7 +9,7 @@
 //
 // Flow: DistractorGenerator.generate(question, itemList)
 //         -> build candidate pool (every other item's readings, excluding
-//            the correct answer), tagging each candidate with how many
+//            all valid readings of the target), tagging each candidate with how many
 //            times this learner has actually picked that reading wrong for
 //            this question before (ProgressManager.getConfusions)
 //         -> SimilarityFeatures.compute(question, candidate) per candidate
@@ -41,11 +41,18 @@ const DistractorGenerator = (() => {
   // ProgressManager has no history for this question yet.
   function buildCandidatePool(question, itemList, confusions) {
     const candidates = [];
+    // Also exclude the target's other valid readings (休 やす.む / やす.まる):
+    // they're right answers for this item, so offering one marks a correct
+    // reader wrong. A word listed twice (once per reading) counts as one item.
+    const excluded = new Set([question.reading]);
+    itemList.forEach((entry) => {
+      if (itemText(entry) === question.text) entry.readings.forEach((reading) => excluded.add(reading));
+    });
     itemList.forEach((entry) => {
       const text = itemText(entry);
       if (text === question.text) return;
       entry.readings.forEach((reading) => {
-        if (reading === question.reading) return;
+        if (excluded.has(reading)) return;
         candidates.push({
           text,
           reading,

@@ -13,6 +13,13 @@ The version shown in the app's Settings → About panel is read from the latest
 entry below (see `loadAppVersion()` in `js/app.js`), so this file is the single
 source of truth for the app version.
 
+## [Unreleased]
+
+### Fixed
+- A question no longer offers another correct reading of the same kanji as a
+  wrong option (e.g. 休 with both やす.む and やす.まる).
+- The N4 word count is 667, not 668, so the level can reach 100%.
+
 ## [2026-12-25.1]
 
 ### Added

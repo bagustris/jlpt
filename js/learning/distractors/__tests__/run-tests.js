@@ -277,6 +277,28 @@ test('DistractorGenerator.generate: with no question.id, never touches ProgressM
   assert.doesNotThrow(() => DistractorGenerator.generate(question, itemList));
 });
 
+test('DistractorGenerator.generate: other valid readings of the target are never offered', () => {
+  ProgressManager.resetAll();
+  const itemList = [
+    { kanji: '休', readings: ['やす.む', 'やす.まる'], meaning: 'rest' },
+    { kanji: '安', readings: ['やす.まる', 'やす.い'], meaning: 'cheap; rest' },
+    { kanji: '山', readings: ['やま'], meaning: 'mountain' },
+    { kanji: '川', readings: ['かわ'], meaning: 'river' },
+  ];
+  const distractors = DistractorGenerator.generate({ text: '休', reading: 'やす.む', meaning: 'rest' }, itemList);
+  assert.deepEqual([...distractors].sort(), ['かわ', 'やす.い', 'やま'].sort());
+});
+
+test('DistractorGenerator.generate: holds for every N5 kanji in the shipped data', () => {
+  ProgressManager.resetAll();
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../../data/kanji-n5.json'), 'utf8'));
+  data.forEach((entry) => entry.readings.forEach((reading) => {
+    const options = DistractorGenerator.generate({ text: entry.kanji, reading, meaning: entry.meaning, frequency: entry.freq }, data);
+    assert.equal(options.length, 3);
+    assert.deepEqual([...options].filter((option) => entry.readings.includes(option)), [], entry.kanji);
+  }));
+});
+
 test('DistractorStrategy.isValid: rejects objects without a score function', () => {
   assert.equal(DistractorStrategy.isValid(null), false);
   assert.equal(DistractorStrategy.isValid({}), false);
