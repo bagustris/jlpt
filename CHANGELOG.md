@@ -23,6 +23,8 @@ source of truth for the app version.
   the same answer, so neither is offered as a wrong option for the other.
 - Reverse mode no longer offers a kanji with the same reading and the same
   meaning as the answer (柳 / 楊 やなぎ "willow").
+- The progress bar of a level counts different questions, not repeated answers to
+  the same ones.
 
 ## [2026-12-25.1]
 

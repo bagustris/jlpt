@@ -356,8 +356,11 @@ const ProgressManager = (() => {
   function getGradeProgressPercent(mode, grade) {
     const total = getTotalQuestions(mode, grade);
     if (!total) return null;
-    const { answered } = getGradeStats(mode, grade);
-    return Math.min(100, Math.round((answered / total) * 100));
+    // Distinct questions, not the grade's `answered` count: that one goes up on
+    // every repeat, so drilling the same few kanji would fill the bar.
+    const prefix = `${gradeKey(mode, grade)}:`;
+    const seen = Object.keys(readSnapshot().questions).filter((id) => id.startsWith(prefix)).length;
+    return Math.min(100, Math.round((seen / total) * 100));
   }
 
   // Grade-level status, analogous to mastery() above but computed from the

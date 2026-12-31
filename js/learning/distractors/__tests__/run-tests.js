@@ -330,6 +330,15 @@ test('DistractorGenerator.generateKanji: a kanji with the same reading and meani
   assert.ok(ask('りゅう').includes('楊'), 'still offered when the reading tells them apart');
 });
 
+test('ProgressManager.getGradeProgressPercent: counts distinct questions, not repeats', () => {
+  ProgressManager.resetAll();
+  ProgressManager.setTotalQuestions('kanji', 5, 4);
+  for (let i = 0; i < 10; i++) ProgressManager.recordAnswer('kanji', 5, '一', true, 'いち', 900);
+  ProgressManager.recordAnswer('reverse', 5, '二', true, '二', 900);
+  assert.equal(ProgressManager.getGradeProgressPercent('kanji', 5), 25);
+  assert.equal(ProgressManager.getGradeStatus('kanji', 5), 'familiar');
+});
+
 test('DistractorStrategy.isValid: rejects objects without a score function', () => {
   assert.equal(DistractorStrategy.isValid(null), false);
   assert.equal(DistractorStrategy.isValid({}), false);
