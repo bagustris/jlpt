@@ -31,6 +31,11 @@ const AudioPlayer = (() => {
     window.speechSynthesis.onvoiceschanged = pickVoice;
   }
 
+  // Some engines (a network voice, no audio output) never report an end or an
+  // error, which would leave auto-advance waiting forever. No reading takes
+  // anywhere near this long to say.
+  const MAX_SPEECH_MS = 10000;
+
   // Speak a string (a reading/word/compound). Cancels anything still playing so
   // rapid question transitions never queue or overlap utterances. `onEnd`, if
   // given, is invoked exactly once when speech finishes (or errors, or can't
@@ -40,6 +45,7 @@ const AudioPlayer = (() => {
     let done = false;
     const finish = () => { if (done) return; done = true; if (onEnd) onEnd(); };
     if (!supported || !text) { finish(); return; }
+    if (onEnd) setTimeout(finish, MAX_SPEECH_MS);
     try {
       window.speechSynthesis.cancel();
       const utterance = new window.SpeechSynthesisUtterance(text);

@@ -25,6 +25,12 @@ source of truth for the app version.
   meaning as the answer (柳 / 楊 やなぎ "willow").
 - The progress bar of a level counts different questions, not repeated answers to
   the same ones.
+- A word listed with two readings (後 あと / うしろ) is no longer asked twice with
+  the same reading in one round.
+- Holding down or quickly pressing keys no longer skips the result of an answer.
+- Auto-advance no longer stops when the speech engine never reports that it is done.
+- Turning "Show meaning" off during a reverse question keeps the meaning, which is
+  part of the question.
 
 ## [2026-12-25.1]
 

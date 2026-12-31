@@ -161,8 +161,10 @@ function renderDashboard() {
 // dismiss it) rather than something wired into the arrow-key nav groups —
 // it's reached by mouse/touch or Tab, matching how a native <dialog> would
 // behave, without the added complexity of a full focus trap.
-function applyMeaningVisibility() {
-  el.quizMeaning.classList.toggle('hidden', !SettingsManager.get('showMeaning'));
+// `always` covers questions that need the meaning whatever the setting says
+// (reverse mode and weak spots, see renderQuestion).
+function applyMeaningVisibility(always = false) {
+  el.quizMeaning.classList.toggle('hidden', !always && !SettingsManager.get('showMeaning'));
 }
 
 // Resolves the tri-state playAudio preference (see settings.js): an explicit
@@ -270,7 +272,7 @@ function initSettingsPanel() {
 
   el.settingShowMeaning.addEventListener('change', () => {
     SettingsManager.set('showMeaning', el.settingShowMeaning.checked);
-    applyMeaningVisibility();
+    applyMeaningVisibility(state.screen === 'quiz' && state.currentQuestion.alwaysShowMeaning);
   });
 
   el.settingAutoNext.checked = SettingsManager.get('autoNext');
@@ -562,7 +564,12 @@ function onContinueClick(e) {
 function armContinue() {
   state.awaitingContinue = true;
   el.quizInstruction.innerHTML = 'タップして次へ<span>Tap or press any key to continue</span>';
-  setTimeout(() => document.addEventListener('click', onContinueClick), 0);
+  // Skipped if a fast key press has already moved on: the leftover listener
+  // would take the next answer's own click as "continue" and hide its result.
+  const gen = renderGen;
+  setTimeout(() => {
+    if (state.awaitingContinue && gen === renderGen) document.addEventListener('click', onContinueClick);
+  }, 0);
 }
 
 function cancelContinue() {
@@ -780,7 +787,9 @@ function renderQuestion() {
   renderGen++;
   const choice = QuestionSelector.select(state.remainingPool);
   if (!choice) { showSummary(); return; }
-  state.remainingPool.splice(state.remainingPool.findIndex((p) => p.id === choice.id), 1);
+  // By identity, not id: a word with two readings (後 あと / うしろ) is two
+  // entries sharing one id, and removing the wrong one would ask this one twice.
+  state.remainingPool.splice(state.remainingPool.indexOf(choice), 1);
   const isReverse = state.mode === 'reverse';
   const q = isReverse
     ? buildReverseQuestion(choice.entry, state.itemList)
@@ -810,8 +819,8 @@ function renderQuestion() {
   // homophone kanji).
   const leech = ProgressManager.isLeech(ProgressManager.getQuestionId(state.mode, q.sourceGrade, q.text));
   el.quizLeechBadge.classList.toggle('hidden', !leech);
-  if (isReverse || leech) el.quizMeaning.classList.remove('hidden');
-  else applyMeaningVisibility();
+  q.alwaysShowMeaning = isReverse || leech;
+  applyMeaningVisibility(q.alwaysShowMeaning);
 
   const [instructionMain, instructionSub] = INSTRUCTION_TEXT[state.mode] || DEFAULT_INSTRUCTION;
   el.quizInstruction.innerHTML = `${instructionMain}<span>${instructionSub}</span>`;
@@ -1064,6 +1073,10 @@ document.addEventListener('keydown', (e) => {
   }
 
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  // A key held down repeats: without this, holding "1" a moment too long skips
+  // the result and answers the following questions too.
+  if (e.repeat && (state.awaitingContinue || !ARROW_DELTAS[e.key])) return;
 
   // "Tap or press any key to continue" — see armContinue(). Takes priority
   // over every other shortcut below, matching what the instruction line
