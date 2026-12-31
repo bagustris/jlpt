@@ -18,7 +18,11 @@ source of truth for the app version.
 ### Fixed
 - A question no longer offers another correct reading of the same kanji as a
   wrong option (e.g. 休 with both やす.む and やす.まる).
-- The N4 word count is 667, not 668, so the level can reach 100%.
+- The N4 word count is 667, not 668.
+- Readings that differ only in where the okurigana starts (い.う / いう) count as
+  the same answer, so neither is offered as a wrong option for the other.
+- Reverse mode no longer offers a kanji with the same reading and the same
+  meaning as the answer (柳 / 楊 やなぎ "willow").
 
 ## [2026-12-25.1]
 

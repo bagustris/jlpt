@@ -28,6 +28,12 @@ const DistractorGenerator = (() => {
     return entry.kanji ?? entry.word;
   }
 
+  // Two readings that differ only in the okurigana dot (い.う / いう) are the
+  // same answer to a learner, so readings are compared without it.
+  function plainReading(reading) {
+    return reading.replace(/\./g, '');
+  }
+
   // Every reading of every other item is a candidate, tagged with its
   // source item's metadata so SimilarityFeatures can compare against it,
   // plus how many times this learner has mistakenly picked that exact
@@ -44,15 +50,15 @@ const DistractorGenerator = (() => {
     // Also exclude the target's other valid readings (休 やす.む / やす.まる):
     // they're right answers for this item, so offering one marks a correct
     // reader wrong. A word listed twice (once per reading) counts as one item.
-    const excluded = new Set([question.reading]);
+    const excluded = new Set([plainReading(question.reading)]);
     itemList.forEach((entry) => {
-      if (itemText(entry) === question.text) entry.readings.forEach((reading) => excluded.add(reading));
+      if (itemText(entry) === question.text) entry.readings.forEach((reading) => excluded.add(plainReading(reading)));
     });
     itemList.forEach((entry) => {
       const text = itemText(entry);
       if (text === question.text) return;
       entry.readings.forEach((reading) => {
-        if (excluded.has(reading)) return;
+        if (excluded.has(plainReading(reading))) return;
         candidates.push({
           text,
           reading,
@@ -75,8 +81,9 @@ const DistractorGenerator = (() => {
     const usedReadings = new Set();
     for (const { candidate } of rankedCandidates) {
       if (picked.length >= count) break;
-      if (usedReadings.has(candidate.reading)) continue;
-      usedReadings.add(candidate.reading);
+      const plain = plainReading(candidate.reading);
+      if (usedReadings.has(plain)) continue;
+      usedReadings.add(plain);
       picked.push(candidate.reading);
     }
     return picked;
@@ -124,11 +131,15 @@ const DistractorGenerator = (() => {
   // keyed by the candidate *kanji* here (the wrong thing picked in reverse mode
   // is a kanji, not a reading), symmetric with the forward pool keying it by
   // reading. `entry.freq` is the KANJIDIC corpus rank (kanji entries carry it).
+  // The exception is a kanji with the same reading AND the same meaning (柳 / 楊
+  // やなぎ "willow"): it fits the whole prompt, so it isn't a wrong answer.
   function buildKanjiCandidatePool(question, itemList, confusions) {
     const candidates = [];
+    const prompt = plainReading(question.reading);
     itemList.forEach((entry) => {
       const text = itemText(entry);
       if (text === question.text) return;
+      if (entry.meaning === question.meaning && entry.readings.some((r) => plainReading(r) === prompt)) return;
       candidates.push({
         text,
         readings: entry.readings,

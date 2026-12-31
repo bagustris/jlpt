@@ -295,8 +295,39 @@ test('DistractorGenerator.generate: holds for every N5 kanji in the shipped data
   data.forEach((entry) => entry.readings.forEach((reading) => {
     const options = DistractorGenerator.generate({ text: entry.kanji, reading, meaning: entry.meaning, frequency: entry.freq }, data);
     assert.equal(options.length, 3);
-    assert.deepEqual([...options].filter((option) => entry.readings.includes(option)), [], entry.kanji);
+    const plain = (r) => r.replace(/\./g, '');
+    const valid = entry.readings.map(plain);
+    assert.deepEqual([...options].filter((option) => valid.includes(plain(option))), [], entry.kanji);
+    assert.equal(new Set([...options].map(plain)).size, 3, entry.kanji);
   }));
+});
+
+test('DistractorGenerator.generate: readings that differ only in the okurigana dot count as the same', () => {
+  ProgressManager.resetAll();
+  const itemList = [
+    { kanji: '言', readings: ['い.う'], meaning: 'say' },
+    { kanji: '友', readings: ['いう'], meaning: 'friend' },
+    { kanji: '取', readings: ['と.り'], meaning: 'take' },
+    { kanji: '鳥', readings: ['とり'], meaning: 'bird' },
+    { kanji: '山', readings: ['やま'], meaning: 'mountain' },
+    { kanji: '川', readings: ['かわ'], meaning: 'river' },
+  ];
+  const distractors = [...DistractorGenerator.generate({ text: '言', reading: 'い.う', meaning: 'say' }, itemList)];
+  assert.deepEqual(distractors.map((r) => r.replace(/\./g, '')).sort(), ['かわ', 'とり', 'やま'].sort());
+});
+
+test('DistractorGenerator.generateKanji: a kanji with the same reading and meaning is not a wrong option', () => {
+  ProgressManager.resetAll();
+  const itemList = [
+    { kanji: '柳', readings: ['りゅう', 'やなぎ'], meaning: 'willow' },
+    { kanji: '楊', readings: ['よう', 'やなぎ'], meaning: 'willow' },
+    { kanji: '竜', readings: ['りゅう'], meaning: 'dragon' },
+    { kanji: '山', readings: ['やま'], meaning: 'mountain' },
+    { kanji: '川', readings: ['かわ'], meaning: 'river' },
+  ];
+  const ask = (reading) => [...DistractorGenerator.generateKanji({ text: '柳', reading, meaning: 'willow' }, itemList)];
+  assert.ok(!ask('やなぎ').includes('楊'));
+  assert.ok(ask('りゅう').includes('楊'), 'still offered when the reading tells them apart');
 });
 
 test('DistractorStrategy.isValid: rejects objects without a score function', () => {
