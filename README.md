@@ -81,3 +81,15 @@ python3 vendor/kanji-data/scripts/export_jlpt_web.py \
 This overwrites everything under `data/` here. The script prints fill-rate
 and parse-failure diagnostics — check that output before committing new
 data.
+
+## License
+
+The MIT License in [LICENSE](LICENSE) covers the **code**: the app's HTML, CSS
+and JavaScript, and the files in `scripts/` and `.github/`.
+
+It does **not** cover the data (`data/`, `example-words-report.json` and the
+`vendor/kanji-data` submodule). The data is built from dictionary and corpus
+sources, several of them share-alike, listed with their terms in kanji-data's
+[CREDITS.md](https://github.com/bagustris/kanji-data/blob/main/CREDITS.md).
+Redistributing the data means following those terms and keeping that
+attribution.

@@ -13,6 +13,11 @@ The version shown in the app's Settings → About panel is read from the latest
 entry below (see `loadAppVersion()` in `js/app.js`), so this file is the single
 source of truth for the app version.
 
+## [Unreleased]
+
+### Added
+- MIT License for the code; the data keeps the terms of its sources (see README, License).
+
 ## [2026-12-25.1]
 
 ### Added
